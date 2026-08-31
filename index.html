@@ -156,19 +156,19 @@
     width:60%;height:100%;
     background:linear-gradient(115deg,transparent,rgba(255,255,255,.35),transparent);
     transform:skewX(-18deg);
-    /* brilho espelhado em loop contínuo (sem precisar do mouse) — desktop e mobile */
-    animation:shine 4.5s ease-in-out infinite;
+    /* brilho espelhado: passa uma vez por cada botão, em cascata, e para.
+       Só volta a acontecer quando a página é recarregada. */
+    animation:shine 2.6s ease-in-out 1 both;
   }
-  /* escalona o brilho entre os botões pra dar dinamismo */
-  .links .link:nth-child(1)::after{animation-delay:0s}
-  .links .link:nth-child(2)::after{animation-delay:1.1s}
-  .links .link:nth-child(3)::after{animation-delay:2.2s}
-  .links .link:nth-child(4)::after{animation-delay:3.3s}
+  /* escalona o brilho entre os botões — um após o outro */
+  .links .link:nth-child(1)::after{animation-delay:1.6s}
+  .links .link:nth-child(2)::after{animation-delay:2.9s}
+  .links .link:nth-child(3)::after{animation-delay:4.2s}
+  .links .link:nth-child(4)::after{animation-delay:5.5s}
 
   @keyframes shine{
-    0%   {left:-120%}
-    55%  {left:130%}
-    100% {left:130%}
+    0%   {left:-150%}
+    100% {left:150%}
   }
 
   .link:hover{
